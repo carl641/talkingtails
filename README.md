@@ -42,7 +42,7 @@ resolve identically at any URL depth. Canonical tags match the clean URLs:
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Home — positioning, program overview, process, behavior list, trainer intro, reviews, CTA |
+| `index.html` | Home — cutout hero, evaluation form, live reviews, program carousel, topic tiles and behavior list, approach, story, video stills, service area, closing call |
 | `about.html` | Who we are, training principles, All Pet Card financing, service area, owner bio, press |
 | `trainers.html` | Trainers &amp; staff roster with expandable bios, plus verified Google reviews |
 | `training.html` | The four programs in detail, behavior solutions, FAQ |
@@ -55,7 +55,7 @@ resolve identically at any URL depth. Canonical tags match the clean URLs:
 | `off-leash-dog-training-murfreesboro-tn.html` | Local landing page — off-leash training in Murfreesboro: fundamentals, how reliability is built, safety caveats, group-class progression |
 | `puppy-roadmap.html` | The Puppy Roadmap — long-form puppy guide: six milestones from home life to growing up, each with a tip and a caution, photo callouts to the puppy page. **Not linked yet** (see below) |
 | `reviews.html` | Live client reviews &mdash; a Trustindex widget pulling from the public review profiles |
-| `videos.html` | Video gallery (placeholder thumbnails ready for embeds) |
+| `videos.html` | Eight stills from the YouTube channel, each linking to it, and what to look for in a training video |
 | `contact.html` | Contact details, evaluation request form, what to expect |
 | `quiz.html` | Free Assessment Quiz — hosted survey that recommends a program |
 | `thanks.html` | Post-submission confirmation — what happens next, links to fill the wait (`noindex`) |
@@ -65,15 +65,46 @@ Shared assets:
 
 ```
 assets/css/styles.css   all styling, design tokens at the top
-assets/js/main.js       mobile nav, sticky-header hairline, scroll reveals,
+assets/js/main.js       header menus, program carousel, scroll reveals,
                         newsletter dialog
+assets/img/             the supplied cutouts, photos, video stills and logos
 ```
 
-The puppy page and the five rows after it make up the **Training** dropdown in
-the main menu, with Puppy Training directly above Obedience Training (About's
-dropdown works the same way: `nav__group`, with `is-current` on the group and
-`aria-current="page"` on the sub-link when one of its pages is open). Those five
-are built from the client's copy, carry a `Service` JSON-LD block, and close on
+## Header and footer
+
+Every page carries the same header and footer markup; only the current-page
+marks and the booking button's target differ.
+
+**Header.** White and sticky: logo left, four menus centred, the phone number
+and the *Free Evaluation* button right. Below 1100px the number shrinks to its
+icon; below 760px the header becomes two rows, with the four menus spread
+across the second (there is no hamburger).
+
+| Menu | Links |
+| --- | --- |
+| Programs | Training programs &middot; Foundation Program &middot; Board &amp; Train &middot; Private Lessons &middot; Group Classes &middot; Financing (`/about#financing`) |
+| Training | Puppy Training &middot; Obedience Training &middot; Off-Leash Training &middot; Free Assessment Quiz |
+| Results | Reviews &middot; Videos |
+| About | About us &middot; Trainers &middot; Contact &middot; Store (external) |
+
+Each menu is a `<details class="nav__group" name="primary-nav">`, so it opens
+without JavaScript and the shared `name` keeps one open at a time. `main.js`
+adds closing on an outside click, on Escape and when focus leaves, and on
+phones positions the panel under its own tab (`--menu-left`, `--tip`). The open
+page gets `aria-current="page"` on its link and `is-current` on its menu. The
+logo is the link home.
+
+The *Free Evaluation* button goes to `#evaluation` on the pages that carry the
+form (home, the puppy page, membership and the program and training pages) and
+to `/contact` everywhere else.
+
+**Footer.** One centred column on navy: reverse logo and blurb, the *Explore*
+and *Programs* links as pills, phone and booking as round icon links, the
+newsletter button, small print.
+
+The program and training pages (Foundation Program through Off-Leash Training
+in the table above) are built from the client's copy, carry a `Service` JSON-LD
+block, and close on
 the evaluation form at `#evaluation` &mdash; the target of both the page's *Book
 Your Free Evaluation* button and the masthead's *Free Evaluation* button. The
 bite-history and off-leash safety caveats sit in a `.note` box so they can't be
@@ -88,98 +119,153 @@ script for its milestone bar (the row of links that follows the reader through
 the six milestones, and stands down on screens too narrow for it) sits inline
 at the foot of the page, since nothing else uses it.
 
-Everything degrades gracefully: with JavaScript disabled the nav collapses to a
-plain list and all content is visible (no reveal animations).
+Everything degrades gracefully: with JavaScript disabled the menus still open
+(they are `<details>`), the home page's program carousel is a plain grid of four
+cards, and all content is visible (no reveal animations).
 
-## Photography
+## Page heads, photography and video stills
 
-The photos in `assets/` are placed like this:
+**Page heads.** Every page opens on the logo's navy, lit from the centre
+(`--glow`), with a 5px orange rule beneath. Most carry a dog cut out on a
+transparent background (`img.cut`) above the heading; `.cut--soft` and
+`.cut--fade` melt a cutout that stops at the chest into the heading, and a
+plain `.cut` leaves a whole-body cutout standing on it. Quiz, thanks and terms
+use `.pagehead--plain` (no dog). The cutouts are decorative (`alt=""`) and are
+the one image on each page loaded with `fetchpriority="high"`.
+
+| Page | Cutout (`assets/img/`) |
+| --- | --- |
+| Home | `homepage-hero-golden-retriever` &middot; closing call: `homepage-talk-about-your-dog-cutout` |
+| About | `about-hero-two-dogs` |
+| Trainers | `store-hero-dog-on-cot` |
+| Training | `programs-hero-three-ways-to-start-dog` |
+| Foundation Program | `foundations-hero-dog-on-platform-cutout` |
+| Board &amp; Train | `board-and-train-hero-dog-cutout` |
+| Private Lessons | `private-lessons-hero-woman-and-dog-cutout` |
+| Group Classes | `group-classes-hero-three-dogs-cutout` |
+| Puppy Training | `how-we-train-hero-brown-dog-cutout` |
+| Obedience | `obedience-training-hero-corgi-cutout` |
+| Off-Leash | `off-leash-training-hero-shepherd-cutout` |
+| Reviews | `reviews-hero-client-with-dog` |
+| Videos | `videos-hero-shepherd-cutout` |
+| Contact | `contact-hero-fluffy-dog` |
+| Membership | `financing-hero-white-dog-cutout` |
+
+**Photos** (all in `assets/img/` unless a path is given):
 
 | Photo | Where it appears |
 | --- | --- |
-| `dogfield.jpg` | Home hero &mdash; full-bleed background |
-| `dogfield-1600.webp` | Off-leash page &mdash; a 1600px WebP cut of `dogfield.jpg` (228&nbsp;KB against 3.6&nbsp;MB), so a section photo doesn't cost what the hero does |
-| `Hybrid-Training-Program.avif` | Home "Hybrid Training" card &middot; `training.html#private` &middot; About intro &middot; Day Train page &middot; Obedience page program card |
-| `Puppy-Lesson.webp` | Home "Puppy Training" card &middot; `training.html#puppy` &middot; Contact "what to expect" |
-| `Board-Train.avif` | Home "Board &amp; Train" card &middot; `training.html#obedience` &middot; Board &amp; Train page &middot; Obedience page program card |
-| `groupclass.jpg` / `teddy.jpg` / `tilteddog.jpg` | Also on the Group Classes, Board &amp; Train and Obedience pages respectively |
-| `Group-Class.avif` | Home "Group Classes" card &middot; `training.html#group` |
-| `why-us.webp` | Home "Our story" |
-| `puppy8-1400.webp` / `puppy7-1400.webp` | Puppy Roadmap &mdash; the Home Life and Real-World callouts. 1400px WebP cuts of `puppy8.jpg` and `puppy7.jpg` (82&nbsp;KB and 139&nbsp;KB against 1.7 and 1.9&nbsp;MB) |
-| `puppy1.jpg` &hellip; `puppy11.jpg` | Uploaded originals at full camera resolution (0.5&ndash;6.6&nbsp;MB each, up to 36 megapixels). None is placed directly; resize any that go on a page, as with the two above |
+| `homepage-three-ways-foundations` | Home carousel (Hybrid Training) &middot; Training (Foundation Program) &middot; Obedience program card |
+| `homepage-three-ways-board-train` | Home carousel &middot; Training &middot; Board &amp; Train &ldquo;Who it&rsquo;s for&rdquo; &middot; Obedience program card |
+| `homepage-three-ways-private-lessons` | Training (Private Lessons) |
+| `artifact-unplaced-small-brown-puppy` | Home carousel (Puppy Training) &middot; Training &middot; Contact &middot; Quiz. The same picture as the old `Puppy-Lesson.webp`, at 73&nbsp;KB instead of 633&nbsp;KB |
+| `artifact-unplaced-teddy-training-dogs` | Home &ldquo;Our story&rdquo; &middot; Board &amp; Train &ldquo;Board &amp; Train With Us&rdquo; |
+| `about-teddy-owner-head-trainer-with-three-dogs` | About (owner) &middot; Trainers &middot; Private Lessons |
+| `about-alyssa-office-manager-with-dog` | Trainers |
+| `artifact-unplaced-black-lab-on-blue-cot` | Obedience intro &middot; Training (Obedience) |
+| `foundations-good-habits-video-thumbnail` | Foundation Program &ldquo;Day Train With Us&rdquo; |
+| `off-leash-training-see-it-off-leash-cody-video-thumbnail` | Off-Leash intro &middot; Training (Off-Leash) |
+| `private-lessons-see-a-lesson-winston-video-thumbnail` | Private Lessons &ldquo;Who it&rsquo;s for&rdquo; |
+| `puppy-training-and-videos-rottweiler-progress-thumbnail` | Puppy Training curriculum &middot; Videos |
+| `homepage-help-*` (four) | Home topic tiles |
+| `homepage-video-*` (three), `videos-*` (seven) | Video stills on Home and Videos |
+| `homepage-financing-all-pet-card-logo.svg` | About, financing panel |
+| `site-header-logo` / `site-footer-logo-reverse` | Header and footer, every page |
+| `/assets/Hybrid-Training-Program.avif` | About intro |
+| `/assets/groupclass.jpg` | Home carousel (Group Classes) &middot; Training &middot; Group Classes |
+| `/assets/puppy8-1400.webp` / `puppy7-1400.webp` | Puppy Roadmap callouts |
 
-The hero treatment lives in `styles.css` under *Photo hero*, entirely scoped to
-`.hero--photo` &mdash; the plain `.hero` rules are untouched, so the photo hero can
-be lifted out by deleting that one block and the `hero--photo` class plus the
-`<img class="hero__bg">` on `index.html`. It layers the photo (`z-index: 0`), a
-scrim (`1`) and the copy (`2`); the z-indexes are load-bearing, because the
-`::before` scrim precedes the `<img>` in the DOM and would otherwise paint
-underneath it. The scrim is weighted to the left so the copy stays legible while
-the dog sits in open light, and the stat panel gets a translucent surface of its
-own rather than darkening the whole photo to suit it.
+Still in `assets/` but no longer on any page: `dogfield.jpg`,
+`dogfield-1600.webp`, `Board-Train.avif`, `Group-Class.avif`,
+`Puppy-Lesson.webp`, `teddy.jpg`, `alyssa.png`, `tilteddog.jpg`, `why-us.webp`,
+the three `talkingtails_logo*.png` files and the full-size `puppy*.jpg`
+originals. They are left in place and can be deleted. From the supplied image
+set, the store product shots and a handful of spare photos were not brought in.
 
-Four more CSS helpers (under *Photography*) carry the rest:
+**Video stills.** `a.thumb` is an orange-framed still with a play disc
+(`.play`); `.yt` lays them out in a row and `.yt--4` four across. The stills on
+Home and Videos all open the YouTube channel in a new tab, because the
+individual video addresses were not to hand. To make a still play its own
+video, change that link's `href` to the video's URL.
 
-- `.photo` &mdash; the real-image counterpart to `.frame`: fixed ratio, rounded
-  corners, `object-fit: cover`. Modifiers `--wide` (16/10), `--square`,
-  `--tall`. `.photo__caption` sits on a gradient scrim so it reads over any
-  image.
-- `.photo-plain` &mdash; for a photo that arrives with its own border or matte
-  baked into the file (`why-us.webp`), so it gets no frame of ours.
+The photo helpers (under *Photography* in `styles.css`):
+
+- `.photo` &mdash; fixed ratio, rounded corners, 4px orange frame,
+  `object-fit: cover`. Modifiers `--wide` (16/10), `--video` (16/9), `--land`
+  (4/3), `--square`, `--tall` (3/4). `.photo__caption` sits on a gradient scrim
+  so it reads over any image.
 - `.card__photo` &mdash; full-bleed lid on a `.card`, cancelling the card's own
-  padding via the `--card-pad` variable. Scales gently on card hover.
-- `.feature__photo` &mdash; photo in the narrow label column of a `.feature`
-  block, capped at 420px once the block stacks on narrow screens.
+  padding via the `--card-pad` variable.
+- `.feature__photo` &mdash; photo in the label column of a `.feature` block
+  (4/3; `--square` for a near-square source).
+- `.tiles` &mdash; the four square topic doors on the home page: image, orange
+  frame, label over a scrim.
 
 Every `<img>` carries `alt`, intrinsic `width`/`height` (so nothing shifts as
-images load), `loading="lazy"` and `decoding="async"`. The exceptions are the
-two photos the Puppy Roadmap hotlinks from Unsplash (behind the pull quote and
-in the Communication callout), both free under the Unsplash License: they sit in
-boxes sized by CSS, so they carry no `width`/`height` and still can't shift the
-layout.
+images load) and `decoding="async"`, and nearly everything below the page head
+is `loading="lazy"`. The exceptions are the two photos the Puppy Roadmap hotlinks
+from Unsplash (behind the pull quote and in the Communication callout), both
+free under the Unsplash License: they sit in boxes sized by CSS, so they carry
+no `width`/`height` and still can't shift the layout.
+
+## Layout pieces
+
+- **Sections** are centred and alternate cream and white; `.dark` cuts in with
+  the navy. `.head` is the centred heading block that opens a section.
+- **`.split`** is one centred column by default. `.split--media` (photo beside
+  copy), `.split--embed` (form beside copy) and `.split--aside` (index beside
+  prose) are the two-column versions; all three stack below 1000px.
+  `.split--top` lines the columns up at the top, `.split--sticky` pins the
+  first one.
+- **Program carousel** (home). The markup is a plain `.grid.grid--4` of cards
+  with `data-carousel`; `main.js` rebuilds it as `.flow`: one card in front, its
+  neighbours dimmed either side, arrows and dots beneath. Arrow keys, swipe and
+  a tap on a neighbour all move it. Only the front card is reachable by
+  keyboard or screen reader; the others are `inert`. It does not auto-advance.
+- **Closing call.** A `.band` in a `.section--cta` is the full-width orange
+  field that ends most pages; the home page's sits in `.section--ready` (navy,
+  under a cutout). A `.band` anywhere else is a rounded orange panel
+  (Trainers, mid-page).
+- **`.fin`** &mdash; the rounded orange financing panel on About.
 
 ## Brand
 
 | Token | Value | Used for |
 | --- | --- | --- |
-| `--ember` | `#dc612f` | Primary accent — buttons, rules, highlights, CTA band |
-| `--ink` | `#0e1d2b` | Text, dark sections, footer |
-| `--cream` / `--sand` / `--paper` | `#fbf8f5` / `#f2ece5` / `#ffffff` | Page, ribbon, card surfaces |
+| `--ink` | `#111e27` | Text, navy sections, footer |
+| `--ember` | `#f47b3e` | Buttons, frames, rules, discs |
+| `--ember-warm` | `#f58a52` | The orange fields (closing call, financing panel) |
+| `--ember-lift` | `#ff9a63` | Orange type and accents on navy |
+| `--ember-strong` / `--ember-text` | `#dc5a1f` / `#a63e0e` | Large and small orange type on light grounds |
+| `--cream` / `--paper` | `#fffaf3` / `#ffffff` | The two alternating page grounds |
+| `--glow` | radial `#5b7f98` &rarr; `#2c4a5e` &rarr; `#131d29` | Page heads and the home page's closing call |
+| `--form-dark` | `#231F20` | Ground behind the hosted contact form, which sets white text |
 
-Type is **Fraunces** (display) over **Karla** (body), loaded from Google Fonts.
-Layout leans on generous whitespace: section padding scales from 5rem to 9.5rem,
-content columns are capped near 62ch, and cards sit on a wide 1180px shell.
+`--ember` on cream is only 2.6:1, so it is never used for text on a light
+ground: that is what `--ember-strong` (3.7:1, large type only) and
+`--ember-text` (6.1:1) are for. Buttons are orange pills with navy labels
+(6.3:1).
+
+Type is **Manrope** throughout (400&ndash;800, one variable file from Google
+Fonts), 18px body. Headings are heavy and tightly tracked; the phrase wrapped
+in `.wonk` is set in orange italic Georgia.
 
 All colors, fonts and spacing live in the `:root` block at the top of
 `styles.css` — change them there and the whole site follows.
 
 ## Before this goes live
 
-1. **Photography.** The five photos in `assets/` are now placed across the site
-   (see *Photography* below). Still placeholders: the `.frame` block on
-   `about.html` (owner headshot), the `.person__photo` blocks on
-   `trainers.html` and the `.video__thumb` blocks on `videos.html`. Each is
-   marked with an HTML comment; swap in real headshots, images or embeds.
-   Three things to check before launch:
-   - `Group-Class.avif` has **"SIT MEANS SIT DOG TRAINING"** legible on the
-     picnic table. That brand appears nowhere else on this site — crop it out,
-     or replace the photo, unless the association is intentional.
-   - `Board-Train.avif` (terrier in sunglasses at an airport) reads as stock
-     rather than as Talking Tails' own work, and is the smallest file at
-     598&times;446. A real board-and-train photo would carry more weight.
-   - `dogfield.jpg` is **3.6&nbsp;MB** at 2816&times;1536, and as the hero
-     background it is the homepage's largest-contentful-paint image &mdash; the
-     one file where weight costs the most. Resized to 1920px wide it is
-     ~395&nbsp;KB as JPEG q82 or ~317&nbsp;KB as WebP; at 2400px, ~575&nbsp;KB
-     / ~438&nbsp;KB. Any of those is a 6&ndash;11&times; saving with nothing
-     visible given up at real display sizes.
-   - `Puppy-Lesson.webp` is **619&nbsp;KB** for a 940&times;701 image — it looks
-     lossless. Re-encoding at WebP q85 brings it to ~96&nbsp;KB with no visible
-     loss. It appears on three pages, so this is the single biggest page-weight
-     win available. `why-us.webp` (307&nbsp;KB, has transparency) drops to
-     ~30&nbsp;KB the same way. Source files were left untouched.
-   - The red matte baked into `why-us.webp` is a harder red than the brand
-     `--ember` (`#f26224`). Fine as-is, but it is not a palette colour.
+1. **Photography and video.** The supplied cutouts, photos and stills are
+   placed across the site (see *Page heads, photography and video stills*).
+   Still to do:
+   - The video stills on Home and Videos link to the YouTube channel, not to
+     individual videos. Point each `a.thumb` at its own video when the URLs are
+     to hand.
+   - Several stills have the logo, a caption or the phone number baked into the
+     picture. That suits a video still; where one is used as an ordinary photo
+     (Private Lessons, Puppy Training) a clean frame would be better.
+   - `groupclass.jpg` is 1600px wide and still a JPEG; a WebP cut would be a
+     fraction of the weight.
 2. **Testimonials.** The home page review section is the live Trustindex
    widget (see below), not hand-copied quotes. The seven reviews on `trainers.html`
    are client-supplied from the live Google profile; the two Google links on
@@ -270,12 +356,13 @@ nothing; the newsletter is the only feature on the site that needs it.
 ## Accessibility & SEO notes
 
 - Skip link, visible focus rings, labelled form fields, `aria-current` on the
-  active nav item, `aria-expanded` on the mobile menu toggle.
+  active nav item. The menus are native `<details>`, so their open state is
+  exposed without any ARIA of ours.
 - On phones the masthead phone link shows only its icon. The number is visually
   hidden rather than `display: none`, so it stays the link's accessible name.
-- The mobile menu panel is capped at the screen height and scrolls itself: with
-  both submenus open it runs to ~740px, past the bottom of a short phone.
+- On phones, touch targets in the header, the carousel controls and the footer
+  are at least 44px tall.
 - One `<h1>` per page, unique `<title>` and meta description, Open Graph tags,
   `LocalBusiness` structured data on the home page.
 - `prefers-reduced-motion` disables every animation and reveal.
-- Verified at 1440px, 1000px, 860px and 390px with no horizontal overflow.
+- Verified at 1440px, 1024px, 768px, 390px and 360px with no horizontal overflow.
