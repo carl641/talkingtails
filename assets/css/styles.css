@@ -935,7 +935,7 @@ main > .section.section--ready {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 28px;
 }
-/* Eight stills, four across (videos.html) */
+/* Eight players, four across (videos.html) */
 .yt--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .thumb {
   position: relative;
@@ -959,6 +959,9 @@ main > .section.section--ready {
   justify-content: center;
 }
 .thumb:hover .play { background: var(--ember); }
+/* The same orange frame around a live YouTube player instead of a still. The
+   ratio is set on the player, not the frame, so it stays 16:9 inside the border. */
+.thumb--player iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }
 
 .video {
   border: 2px solid var(--ember);
@@ -1702,8 +1705,6 @@ main > .section.section--ready {
   .tiles__more { margin-top: 12px; padding: 12px 10px; font-size: 1.125rem; }
 
   .yt--4 { gap: 12px; }
-  .yt--4 .play { top: 8px; right: 8px; width: 34px; height: 34px; }
-  .yt--4 .play svg { width: 14px; height: 14px; }
 
   .flow__stage { margin-inline: -20px; }
   .flow .card h3 { font-size: 1.5625rem; }
@@ -1725,6 +1726,8 @@ main > .section.section--ready {
 
 @media (max-width: 620px) {
   .grid--4, .grid--3, .grid--2 { grid-template-columns: minmax(0, 1fr); }
+  /* One player per row: two across would be too small to use on a phone. */
+  .yt--4 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .field-row { grid-template-columns: minmax(0, 1fr); }
   .people { grid-template-columns: minmax(0, 1fr); }
   .info__row { grid-template-columns: minmax(0, 1fr); gap: 4px; text-align: center; }

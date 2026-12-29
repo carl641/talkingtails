@@ -32,7 +32,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/styles.css?v=14">
+<link rel="stylesheet" href="/assets/css/styles.css?v=15">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -114,49 +114,57 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="section section--tight">
     <div class="shell">
       <div class="ytpanel reveal">
-        <!-- Stills from the channel. Each opens the channel in a new tab; to make
-             one play its own video, point its href at that video&rsquo;s URL. -->
+        <!-- Eight players from the channel. To swap one, change the video ID
+             at the end of its src, and its title. -->
         <ul class="yt yt--4">
-          <li><a class="thumb" href="https://www.youtube.com/@talking_TailsDogTraining" target="_blank" rel="noopener">
-            <img src="/assets/img/videos-client-stories-barking-beast-to-sweet-angel-thumbnail.webp" alt="Video: a client with her dog sitting on a training cot among the plants at a garden center"
-                 width="800" height="450" loading="lazy" decoding="async">
-            <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </a></li>
-          <li><a class="thumb" href="https://www.youtube.com/@talking_TailsDogTraining" target="_blank" rel="noopener">
-            <img src="/assets/img/videos-client-stories-barleys-journey-thumbnail.webp" alt="Video: two clients in a pet store with their golden retriever lying at their feet"
-                 width="720" height="405" loading="lazy" decoding="async">
-            <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </a></li>
-          <li><a class="thumb" href="https://www.youtube.com/@talking_TailsDogTraining" target="_blank" rel="noopener">
-            <img src="/assets/img/videos-client-stories-happy-dogs-happy-families-thumbnail.webp" alt="Video: two clients talking in a pet store aisle with their dog sitting between them"
-                 width="800" height="450" loading="lazy" decoding="async">
-            <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </a></li>
-          <li><a class="thumb" href="https://www.youtube.com/@talking_TailsDogTraining" target="_blank" rel="noopener">
-            <img src="/assets/img/puppy-training-and-videos-rottweiler-progress-thumbnail.webp" alt="Video: a Rottweiler puppy holding a down between two cones while its handler stands back"
-                 width="800" height="450" loading="lazy" decoding="async">
-            <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </a></li>
-          <li><a class="thumb" href="https://www.youtube.com/@talking_TailsDogTraining" target="_blank" rel="noopener">
-            <img src="/assets/img/videos-training-in-action-adys-training-update-thumbnail.webp" alt="Video: a doodle walking on a loose leash beside its handler"
-                 width="800" height="450" loading="lazy" decoding="async">
-            <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </a></li>
-          <li><a class="thumb" href="https://www.youtube.com/@talking_TailsDogTraining" target="_blank" rel="noopener">
-            <img src="/assets/img/videos-training-in-action-barks-and-his-favorite-human-thumbnail.webp" alt="Video: a corgi sitting on a training cot beside its handler"
-                 width="960" height="540" loading="lazy" decoding="async">
-            <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </a></li>
-          <li><a class="thumb" href="https://www.youtube.com/@talking_TailsDogTraining" target="_blank" rel="noopener">
-            <img src="/assets/img/videos-training-in-action-loose-leash-walking-thumbnail.webp" alt="Video: a doodle puppy walking on a loose leash at its handler&rsquo;s side"
-                 width="800" height="450" loading="lazy" decoding="async">
-            <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </a></li>
-          <li><a class="thumb" href="https://www.youtube.com/@talking_TailsDogTraining" target="_blank" rel="noopener">
-            <img src="/assets/img/videos-training-in-action-staying-focused-around-distractions-thumbnail.webp" alt="Video: a trainer crouching in a park, calling a dog that is running toward her"
-                 width="800" height="450" loading="lazy" decoding="async">
-            <span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </a></li>
+          <li><div class="thumb thumb--player">
+            <iframe src="https://www.youtube.com/embed/GR21zyqc_as" title="From Barking Beast to Sweet Angel"
+                    width="560" height="315" loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div></li>
+          <li><div class="thumb thumb--player">
+            <iframe src="https://www.youtube.com/embed/jaMoKTOuviQ" title="Barley&rsquo;s Journey"
+                    width="560" height="315" loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div></li>
+          <li><div class="thumb thumb--player">
+            <iframe src="https://www.youtube.com/embed/sV4tWEiLunY" title="Happy Dogs and Happy Families"
+                    width="560" height="315" loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div></li>
+          <li><div class="thumb thumb--player">
+            <iframe src="https://www.youtube.com/embed/V5BywZXAm9k" title="Rottweiler Puppy Training"
+                    width="560" height="315" loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div></li>
+          <li><div class="thumb thumb--player">
+            <iframe src="https://www.youtube.com/embed/s1zTj0bnwJA" title="Ady&rsquo;s Training Update"
+                    width="560" height="315" loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div></li>
+          <li><div class="thumb thumb--player">
+            <iframe src="https://www.youtube.com/embed/9D3jg7UeXMw" title="Barks With His Favorite Human"
+                    width="560" height="315" loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div></li>
+          <li><div class="thumb thumb--player">
+            <iframe src="https://www.youtube.com/embed/gqrCXq1FZn4" title="Loose Leash Walking"
+                    width="560" height="315" loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div></li>
+          <li><div class="thumb thumb--player">
+            <iframe src="https://www.youtube.com/embed/-G3rrVOKffE" title="Focus With Distractions"
+                    width="560" height="315" loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div></li>
         </ul>
         <div class="stack">
           <h2>Watch us on YouTube</h2>
