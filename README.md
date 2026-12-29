@@ -76,17 +76,19 @@ assets/img/             the supplied cutouts, photos, video stills and logos
 Every page carries the same header and footer markup; only the current-page
 marks and the booking button's target differ.
 
-**Header.** White and sticky: logo left, four menus centred, the phone number
-and the *Free Call* button right. Below 1100px the number shrinks to its
-icon; below 760px the header becomes two rows, with the four menus spread
-across the second (there is no hamburger).
+**Header.** White and sticky: logo left, four menus and a *Contact* link
+centred, the phone number and the *Free Call* button right. Below 1100px the number shrinks to its
+icon; below 760px the header becomes two rows, with the four menus and
+*Contact* spread across the second (there is no hamburger). Below 480px the
+tab type scales with the screen so all five fit.
 
 | Menu | Links |
 | --- | --- |
 | Programs | Training programs &middot; Foundations &middot; Board &amp; Train &middot; Private Lessons &middot; Group Classes &middot; Financing (`/about#financing`) |
 | Training | Puppy Training &middot; Obedience Training &middot; Off-Leash Training &middot; Free Assessment Quiz |
 | Results | Reviews &middot; Videos |
-| About | About us &middot; Trainers &middot; Contact &middot; Store (external) |
+| About | About us &middot; Trainers &middot; Store (external) |
+| *Contact* | Not a menu: a plain link (`.nav__link`) to `/contact`, last in the row |
 
 Each menu is a `<details class="nav__group" name="primary-nav">`, so it opens
 without JavaScript and the shared `name` keeps one open at a time. `main.js`

@@ -238,7 +238,7 @@ main > .section:nth-of-type(even) { background: var(--paper); }
 .dark .textlink:hover { color: var(--ember-lift); }
 
 /* --- Header ------------------------------------------------------------- */
-/* Logo left, the four menus centred, phone and the evaluation button right.
+/* Logo left, the four menus and Contact centred, phone and the call button right.
    Sticky, so the booking button is always one tap away. */
 .masthead {
   position: sticky;
@@ -283,6 +283,21 @@ main > .section:nth-of-type(even) { background: var(--paper); }
 .nav__group > summary svg { flex: none; transition: transform 0.2s; }
 .nav__group[open] > summary svg { transform: rotate(180deg); }
 .nav__group.is-current > summary { color: var(--ember-deep); }
+/* A plain link in the same row, set like the menu tabs (Contact) */
+.nav__link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.nav__link:hover { background: var(--ember-tint); color: inherit; }
+.nav__link[aria-current] { color: var(--ember-deep); }
 
 /* The panel: as wide as its words, navy with an orange outline, under its tab. */
 .nav__menu {
@@ -1648,7 +1663,7 @@ main > .section.section--ready {
 }
 
 @media (max-width: 860px) {
-  .nav__group > summary { padding: 0 9px; }
+  .nav__group > summary, .nav__link { padding: 0 9px; }
   .masthead__cta .btn { padding: 10px 16px; }
   .feature { grid-template-columns: minmax(0, 1fr); text-align: center; }
   .feature p { margin-inline: auto; }
@@ -1659,13 +1674,14 @@ main > .section.section--ready {
 }
 
 @media (max-width: 760px) {
-  /* Two rows: logo and the buttons, then the four menus across the full width. */
+  /* Two rows: logo and the buttons, then the four menus and Contact across the full width. */
   :root { --masthead: 102px; --shell: min(1180px, 100% - 40px); --section: 36px; }
   .masthead { grid-template-columns: auto 1fr; padding: 6px 14px 2px; gap: 0 12px; }
   .brand__logo { height: 48px; }
   .nav { grid-column: 1 / -1; order: 3; gap: 0; position: relative; }
   .nav__group { position: static; flex: 1 1 auto; }
   .nav__group > summary { justify-content: center; padding: 0 4px; font-size: 0.9375rem; }
+  .nav__link { flex: 1 1 auto; justify-content: center; padding: 0 4px; font-size: 0.9375rem; }
   /* main.js slides the panel under its own tab (--menu-left) and points the
      tip at it (--tip); without it the panel sits at the left edge, tip off. */
   .nav__menu { left: var(--menu-left, 0px); transform: none; top: calc(100% + 8px); }
@@ -1719,8 +1735,15 @@ main > .section.section--ready {
   .rating__text { font-size: 1.5rem; }
 }
 
+@media (max-width: 480px) {
+  /* Five tabs across a phone: the type scales with the screen and the
+     chevrons tuck in, so the row never runs off the edge. */
+  .nav__group > summary, .nav__link { font-size: clamp(0.71875rem, 3.6vw, 0.9375rem); padding: 0 2px; }
+  .nav__group > summary { gap: 3px; }
+  .nav__group > summary svg { width: 9px; height: 9px; }
+}
+
 @media (max-width: 360px) {
-  .nav__group > summary { font-size: 0.875rem; gap: 4px; }
   .masthead__cta .btn { padding: 9px 12px; }
 }
 
