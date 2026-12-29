@@ -42,21 +42,22 @@ resolve identically at any URL depth. Canonical tags match the clean URLs:
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Home — cutout hero, evaluation form, live reviews, program carousel, topic tiles and behavior list, approach, story, video stills, service area, closing call |
+| `index.html` | Home — cutout hero, free-call booking form, live reviews, program carousel (Foundations, Board &amp; Train, Private Lessons, Group Classes), topic tiles and behavior list, approach, story, video stills, service area, closing call with the All Pet Card financing banner under it |
 | `about.html` | Who we are, training principles, All Pet Card financing, service area, owner bio, press |
 | `trainers.html` | Trainers &amp; staff roster with expandable bios, plus verified Google reviews |
-| `training.html` | The four programs in detail, behavior solutions, FAQ |
+| `training.html` | The three programs in order (Foundations Program, Board &amp; Train, Private Lessons), behavior solutions, FAQ |
 | `puppy-training-murfreesboro-tn.html` | Local landing page — puppy training in Murfreesboro/Rutherford County: curriculum, process, service area, puppy FAQ, `Service` + `FAQPage` schema |
-| `day-train-program.html` | Foundation Program (URL kept as `/day-train-program`) — the three steps (day train, turnover lesson, private lessons), how the day runs, private lessons, who it's for |
+| `day-train-program.html` | Foundations Program (URL kept as `/day-train-program`) — the three steps (day train, turnover lesson, private lessons), how the day runs, private lessons, who it's for |
 | `board-and-train.html` | Board &amp; Train — the three steps (days with the team, go-home lesson, ongoing support and group classes), nights with Teddy, who it's for |
-| `private-lessons.html` | Private Lessons Program — four one-on-one lessons, virtual support, two months of membership with group classes, who it's for |
+| `private-lessons.html` | Private Lessons Program — where dogs with aggression or a bite history start, and one-on-one coaching for owners who have already been through a training program: four lessons, virtual support, two months of membership with group classes, who it's for |
+| `membership.html` | The month-to-month membership and what each of the three programs includes. No prices (see *Offer, programs and prices* below) |
 | `group-classes.html` | Group classes — how and where they run, why they matter, who can join (current clients only) |
 | `dog-obedience-training-murfreesboro-tn.html` | Local landing page — obedience training in Murfreesboro: approach, real-world proofing, the two programs that teach it |
 | `off-leash-dog-training-murfreesboro-tn.html` | Local landing page — off-leash training in Murfreesboro: fundamentals, how reliability is built, safety caveats, group-class progression |
 | `puppy-roadmap.html` | The Puppy Roadmap — long-form puppy guide: six milestones from home life to growing up, each with a tip and a caution, photo callouts to the puppy page. **Not linked yet** (see below) |
 | `reviews.html` | Live client reviews &mdash; a Trustindex widget pulling from the public review profiles |
 | `videos.html` | Eight stills from the YouTube channel, each linking to it, and what to look for in a training video |
-| `contact.html` | Contact details, evaluation request form, what to expect |
+| `contact.html` | Contact details, free-call request form, what happens on the call |
 | `quiz.html` | Free Assessment Quiz — hosted survey that recommends a program |
 | `thanks.html` | Post-submission confirmation — what happens next, links to fill the wait (`noindex`) |
 | `terms.html` | Terms &amp; conditions — site use, booking, cancellations, health rules, liability |
@@ -76,13 +77,13 @@ Every page carries the same header and footer markup; only the current-page
 marks and the booking button's target differ.
 
 **Header.** White and sticky: logo left, four menus centred, the phone number
-and the *Free Evaluation* button right. Below 1100px the number shrinks to its
+and the *Free Call* button right. Below 1100px the number shrinks to its
 icon; below 760px the header becomes two rows, with the four menus spread
 across the second (there is no hamburger).
 
 | Menu | Links |
 | --- | --- |
-| Programs | Training programs &middot; Foundation Program &middot; Board &amp; Train &middot; Private Lessons &middot; Group Classes &middot; Financing (`/about#financing`) |
+| Programs | Training programs &middot; Foundations &middot; Board &amp; Train &middot; Private Lessons &middot; Group Classes &middot; Financing (`/about#financing`) |
 | Training | Puppy Training &middot; Obedience Training &middot; Off-Leash Training &middot; Free Assessment Quiz |
 | Results | Reviews &middot; Videos |
 | About | About us &middot; Trainers &middot; Contact &middot; Store (external) |
@@ -94,21 +95,40 @@ phones positions the panel under its own tab (`--menu-left`, `--tip`). The open
 page gets `aria-current="page"` on its link and `is-current` on its menu. The
 logo is the link home.
 
-The *Free Evaluation* button goes to `#evaluation` on the pages that carry the
+The *Free Call* button goes to `#evaluation` on the pages that carry the
 form (home, the puppy page, membership and the program and training pages) and
 to `/contact` everywhere else.
 
 **Footer.** One centred column on navy: reverse logo and blurb, the *Explore*
 and *Programs* links as pills, phone and booking as round icon links, the
-newsletter button, small print.
+newsletter button, a one-line financing note (`.footer__fin`, linking to
+`/about#financing`), small print.
 
-The program and training pages (Foundation Program through Off-Leash Training
+**Offer, programs and prices.** These are the owner's standing rules for the
+copy; keep to them when adding or editing a page.
+
+- The offer is a **free 20 to 30 minute call or Google Meet**, not an in-person
+  evaluation. Buttons say *Free Call* / *Book a free call*. The form's anchor is
+  still `id="evaluation"` so existing links and tag triggers keep working.
+- There are three programs, always in this order: **Foundations**, **Board &amp;
+  Train**, **Private Lessons**. "Hybrid Training" is the old name for
+  Foundations and is not used.
+- **Any dog with aggression or a bite history starts with Private Lessons
+  only.** Private Lessons is otherwise for owners who have already been through
+  a training program; everyone else is steered to Foundations or Board &amp;
+  Train.
+- **No prices anywhere on the site**, and no promise of an "exact cost" on the
+  call. (The `.price` and `.price-hero` styles are kept in case that changes.)
+- Dogs are described as **under control**, not "calm".
+- Every All Pet Card apply button goes to `https://go.allpet.com`.
+
+The program and training pages (Foundations Program through Off-Leash Training
 in the table above) are built from the client's copy, carry a `Service` JSON-LD
 block, and close on
-the evaluation form at `#evaluation` &mdash; the target of both the page's *Book
-Your Free Evaluation* button and the masthead's *Free Evaluation* button. The
-bite-history and off-leash safety caveats sit in a `.note` box so they can't be
-skimmed past.
+the booking form at `#evaluation` &mdash; the target of both the page's *Book
+Your Free Call* button and the masthead's *Free Call* button. The
+aggression / bite-history and off-leash safety caveats sit in a `.note` box so
+they can't be skimmed past.
 
 `puppy-roadmap.html` is built but deliberately unlinked: nothing in the menu,
 the footer or `sitemap.xml` points to it, so it can only be reached at its URL,
@@ -139,7 +159,7 @@ the one image on each page loaded with `fetchpriority="high"`.
 | About | `about-hero-two-dogs` |
 | Trainers | `store-hero-dog-on-cot` |
 | Training | `programs-hero-three-ways-to-start-dog` |
-| Foundation Program | `foundations-hero-dog-on-platform-cutout` |
+| Foundations Program | `foundations-hero-dog-on-platform-cutout` |
 | Board &amp; Train | `board-and-train-hero-dog-cutout` |
 | Private Lessons | `private-lessons-hero-woman-and-dog-cutout` |
 | Group Classes | `group-classes-hero-three-dogs-cutout` |
@@ -155,21 +175,21 @@ the one image on each page loaded with `fetchpriority="high"`.
 
 | Photo | Where it appears |
 | --- | --- |
-| `homepage-three-ways-foundations` | Home carousel (Hybrid Training) &middot; Training (Foundation Program) &middot; Obedience program card |
+| `homepage-three-ways-foundations` | Home carousel (Foundations) &middot; Training (Foundations Program) &middot; Obedience program card |
 | `homepage-three-ways-board-train` | Home carousel &middot; Training &middot; Board &amp; Train &ldquo;Who it&rsquo;s for&rdquo; &middot; Obedience program card |
-| `homepage-three-ways-private-lessons` | Training (Private Lessons) |
-| `artifact-unplaced-small-brown-puppy` | Home carousel (Puppy Training) &middot; Training &middot; Contact &middot; Quiz. The same picture as the old `Puppy-Lesson.webp`, at 73&nbsp;KB instead of 633&nbsp;KB |
+| `homepage-three-ways-private-lessons` | Home carousel (Private Lessons) &middot; Training (Private Lessons) |
+| `artifact-unplaced-small-brown-puppy` | Training &middot; Contact &middot; Quiz. The same picture as the old `Puppy-Lesson.webp`, at 73&nbsp;KB instead of 633&nbsp;KB |
 | `artifact-unplaced-teddy-training-dogs` | Home &ldquo;Our story&rdquo; &middot; Board &amp; Train &ldquo;Board &amp; Train With Us&rdquo; |
 | `about-teddy-owner-head-trainer-with-three-dogs` | About (owner) &middot; Trainers &middot; Private Lessons |
 | `about-alyssa-office-manager-with-dog` | Trainers |
 | `artifact-unplaced-black-lab-on-blue-cot` | Obedience intro &middot; Training (Obedience) |
-| `foundations-good-habits-video-thumbnail` | Foundation Program &ldquo;Day Train With Us&rdquo; |
+| `foundations-good-habits-video-thumbnail` | Foundations Program &ldquo;Day Train With Us&rdquo; |
 | `off-leash-training-see-it-off-leash-cody-video-thumbnail` | Off-Leash intro &middot; Training (Off-Leash) |
 | `private-lessons-see-a-lesson-winston-video-thumbnail` | Private Lessons &ldquo;Who it&rsquo;s for&rdquo; |
 | `puppy-training-and-videos-rottweiler-progress-thumbnail` | Puppy Training curriculum &middot; Videos |
 | `homepage-help-*` (four) | Home topic tiles |
 | `homepage-video-*` (three), `videos-*` (seven) | Video stills on Home and Videos |
-| `homepage-financing-all-pet-card-logo.svg` | About, financing panel |
+| `homepage-financing-all-pet-card-logo.svg` | Financing panel: About, and the banner under the home page's closing call |
 | `site-header-logo` / `site-footer-logo-reverse` | Header and footer, every page |
 | `/assets/Hybrid-Training-Program.avif` | About intro |
 | `/assets/groupclass.jpg` | Home carousel (Group Classes) &middot; Training &middot; Group Classes |
@@ -226,7 +246,9 @@ no `width`/`height` and still can't shift the layout.
   field that ends most pages; the home page's sits in `.section--ready` (navy,
   under a cutout). A `.band` anywhere else is a rounded orange panel
   (Trainers, mid-page).
-- **`.fin`** &mdash; the rounded orange financing panel on About.
+- **`.fin`** &mdash; the rounded orange financing panel: the full version on
+  About (`#financing`), and a shorter banner under the home page's closing call.
+  Its apply button goes to `https://go.allpet.com`.
 
 ## Brand
 
