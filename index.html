@@ -33,7 +33,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.trustindex.io" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/styles.css?v=13">
+<link rel="stylesheet" href="/assets/css/styles.css?v=14">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -61,7 +61,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
          width="420" height="248" decoding="async">
   </a>
 
-  <!-- Four menus. Each is a <details>, so it opens without JavaScript;
+  <!-- Four menus, then Contact as a plain link. Each menu is a <details>,
+       so it opens without JavaScript;
        main.js closes it on an outside click or Escape and, on a phone,
        slides the panel under its own tab. -->
   <nav class="nav" id="primary-nav" aria-label="Primary">
@@ -97,10 +98,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="nav__menu">
         <a href="/about">About us</a>
         <a href="/trainers">Trainers</a>
-        <a href="/contact">Contact</a>
         <a href="https://store.talkingtailsdogtraining.com/" target="_blank" rel="noopener">Store</a>
       </div>
     </details>
+    <a class="nav__link" href="/contact">Contact</a>
   </nav>
 
   <div class="masthead__cta">
@@ -501,6 +502,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </section>
 
+  <!-- FINANCING ----------------------------------------------------------->
+  <!-- The All Pet Card panel, above the service area. The full version is
+       on About (#financing). -->
+  <section class="section section--tight" id="financing">
+    <div class="shell">
+      <div class="fin reveal">
+        <img class="fin__logo" src="/assets/img/homepage-financing-all-pet-card-logo.svg" alt=""
+             width="164" height="164" loading="lazy" decoding="async">
+        <p class="eyebrow">Financing through All Pet Card</p>
+        <h2>0% financing available</h2>
+        <p class="lede">Spread the cost of training over time. Prequalifying is quick, with no impact to your credit score and an answer right away.</p>
+        <div class="btn-row">
+          <a class="btn" href="https://go.allpet.com" target="_blank" rel="noopener">Apply with All Pet Card
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="/about#financing">How financing works</a>
+        </div>
+        <p class="fin__small">Subject to approval.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- SERVICE AREA -------------------------------------------------------->
   <section class="section section--paper">
     <div class="shell">
@@ -560,22 +583,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a class="btn btn--ghost" href="/quiz">Free Assessment Quiz</a>
           <a class="btn btn--ghost" href="tel:+16297723647">Call 629-772-3647</a>
         </div>
-      </div>
-
-      <!-- Financing banner: the card's logo on white, on the orange field. -->
-      <div class="fin reveal">
-        <img class="fin__logo" src="/assets/img/homepage-financing-all-pet-card-logo.svg" alt=""
-             width="164" height="164" loading="lazy" decoding="async">
-        <p class="eyebrow">Financing through All Pet Card</p>
-        <h2>0% financing available</h2>
-        <p class="lede">Spread the cost of training over time. Prequalifying is quick, with no impact to your credit score and an answer right away.</p>
-        <div class="btn-row">
-          <a class="btn" href="https://go.allpet.com" target="_blank" rel="noopener">Apply with All Pet Card
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="btn btn--ghost" href="/about#financing">How financing works</a>
-        </div>
-        <p class="fin__small">Subject to approval.</p>
       </div>
     </div>
   </section>

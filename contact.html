@@ -32,7 +32,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/styles.css?v=13">
+<link rel="stylesheet" href="/assets/css/styles.css?v=14">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -48,7 +48,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
          width="420" height="248" decoding="async">
   </a>
 
-  <!-- Four menus. Each is a <details>, so it opens without JavaScript;
+  <!-- Four menus, then Contact as a plain link. Each menu is a <details>,
+       so it opens without JavaScript;
        main.js closes it on an outside click or Escape and, on a phone,
        slides the panel under its own tab. -->
   <nav class="nav" id="primary-nav" aria-label="Primary">
@@ -79,15 +80,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="/videos">Videos</a>
       </div>
     </details>
-    <details class="nav__group is-current" name="primary-nav">
+    <details class="nav__group" name="primary-nav">
       <summary>About <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="nav__menu">
         <a href="/about">About us</a>
         <a href="/trainers">Trainers</a>
-        <a href="/contact" aria-current="page">Contact</a>
         <a href="https://store.talkingtailsdogtraining.com/" target="_blank" rel="noopener">Store</a>
       </div>
     </details>
+    <a class="nav__link" href="/contact" aria-current="page">Contact</a>
   </nav>
 
   <div class="masthead__cta">
