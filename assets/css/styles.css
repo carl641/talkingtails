@@ -767,8 +767,6 @@ main > .section.section--ready {
 .fin .btn--ghost { --btn-bg: transparent; --btn-fg: var(--ink); border-color: var(--ink); }
 .fin .btn--ghost:hover { background: var(--ink); color: #fff; }
 .fin .fin__small { font-size: 0.9375rem; font-weight: 600; }
-/* On the home page the panel sits under the closing call, on the navy */
-.section--ready .fin { margin-top: clamp(28px, 3vw, 44px); }
 
 /* --- Portrait / illustration frames ------------------------------------- */
 .frame {

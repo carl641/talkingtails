@@ -42,10 +42,10 @@ resolve identically at any URL depth. Canonical tags match the clean URLs:
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Home — cutout hero, free-call booking form, live reviews, program carousel (Foundations, Board &amp; Train, Private Lessons, Group Classes), topic tiles and behavior list, approach, story, video stills, service area, closing call with the All Pet Card financing banner under it |
+| `index.html` | Home — cutout hero, free-call booking form, live reviews, program carousel (Foundations, Board &amp; Train, Private Lessons, Group Classes), topic tiles and behavior list, approach, story, video stills, All Pet Card financing banner, service area, closing call |
 | `about.html` | Who we are, training principles, All Pet Card financing, service area, owner bio, press |
 | `trainers.html` | Trainers &amp; staff roster with expandable bios, plus verified Google reviews |
-| `training.html` | The three programs in order (Foundations Program, Board &amp; Train, Private Lessons), behavior solutions, FAQ |
+| `training.html` | Headed *How We Train*: the three programs in order (Foundations Program, Board &amp; Train, Private Lessons), behavior solutions, FAQ |
 | `puppy-training-murfreesboro-tn.html` | Local landing page — puppy training in Murfreesboro/Rutherford County: curriculum, process, service area, puppy FAQ, `Service` + `FAQPage` schema |
 | `day-train-program.html` | Foundations Program (URL kept as `/day-train-program`) — the three steps (day train, turnover lesson, private lessons), how the day runs, private lessons, who it's for |
 | `board-and-train.html` | Board &amp; Train — the three steps (days with the team, go-home lesson, ongoing support and group classes), nights with Teddy, who it's for |
@@ -189,7 +189,7 @@ the one image on each page loaded with `fetchpriority="high"`.
 | `puppy-training-and-videos-rottweiler-progress-thumbnail` | Puppy Training curriculum &middot; Videos |
 | `homepage-help-*` (four) | Home topic tiles |
 | `homepage-video-*` (three), `videos-*` (seven) | Video stills on Home and Videos |
-| `homepage-financing-all-pet-card-logo.svg` | Financing panel: About, and the banner under the home page's closing call |
+| `homepage-financing-all-pet-card-logo.svg` | Financing panel: About, and the banner above the home page's service area |
 | `site-header-logo` / `site-footer-logo-reverse` | Header and footer, every page |
 | `/assets/Hybrid-Training-Program.avif` | About intro |
 | `/assets/groupclass.jpg` | Home carousel (Group Classes) &middot; Training &middot; Group Classes |
@@ -247,7 +247,7 @@ no `width`/`height` and still can't shift the layout.
   under a cutout). A `.band` anywhere else is a rounded orange panel
   (Trainers, mid-page).
 - **`.fin`** &mdash; the rounded orange financing panel: the full version on
-  About (`#financing`), and a shorter banner under the home page's closing call.
+  About (`#financing`), and a shorter banner above the home page's service area.
   Its apply button goes to `https://go.allpet.com`.
 
 ## Brand
