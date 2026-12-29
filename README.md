@@ -56,7 +56,7 @@ resolve identically at any URL depth. Canonical tags match the clean URLs:
 | `off-leash-dog-training-murfreesboro-tn.html` | Local landing page — off-leash training in Murfreesboro: fundamentals, how reliability is built, safety caveats, group-class progression |
 | `puppy-roadmap.html` | The Puppy Roadmap — long-form puppy guide: six milestones from home life to growing up, each with a tip and a caution, photo callouts to the puppy page. **Not linked yet** (see below) |
 | `reviews.html` | Live client reviews &mdash; a Trustindex widget pulling from the public review profiles |
-| `videos.html` | Eight stills from the YouTube channel, each linking to it, and what to look for in a training video |
+| `videos.html` | Eight videos from the YouTube channel, embedded so they play on the page, and what to look for in a training video |
 | `contact.html` | Contact details, free-call request form, what happens on the call |
 | `quiz.html` | Free Assessment Quiz — hosted survey that recommends a program |
 | `thanks.html` | Post-submission confirmation — what happens next, links to fill the wait (`noindex`) |
@@ -188,9 +188,9 @@ the one image on each page loaded with `fetchpriority="high"`.
 | `foundations-good-habits-video-thumbnail` | Foundations Program &ldquo;Day Train With Us&rdquo; |
 | `off-leash-training-see-it-off-leash-cody-video-thumbnail` | Off-Leash intro &middot; Training (Off-Leash) |
 | `private-lessons-see-a-lesson-winston-video-thumbnail` | Private Lessons &ldquo;Who it&rsquo;s for&rdquo; |
-| `puppy-training-and-videos-rottweiler-progress-thumbnail` | Puppy Training curriculum &middot; Videos |
+| `puppy-training-and-videos-rottweiler-progress-thumbnail` | Puppy Training curriculum |
 | `homepage-help-*` (four) | Home topic tiles |
-| `homepage-video-*` (three), `videos-*` (seven) | Video stills on Home and Videos |
+| `homepage-video-*` (three) | Video stills on Home |
 | `homepage-financing-all-pet-card-logo.svg` | Financing panel: About, and the banner above the home page's service area |
 | `site-header-logo` / `site-footer-logo-reverse` | Header and footer, every page |
 | `/assets/Hybrid-Training-Program.avif` | About intro |
@@ -201,14 +201,39 @@ Still in `assets/` but no longer on any page: `dogfield.jpg`,
 `dogfield-1600.webp`, `Board-Train.avif`, `Group-Class.avif`,
 `Puppy-Lesson.webp`, `teddy.jpg`, `alyssa.png`, `tilteddog.jpg`, `why-us.webp`,
 the three `talkingtails_logo*.png` files and the full-size `puppy*.jpg`
-originals. They are left in place and can be deleted. From the supplied image
-set, the store product shots and a handful of spare photos were not brought in.
+originals. They are left in place and can be deleted. So can the seven
+`videos-*-thumbnail` stills in `assets/img/`: the Videos page showed them until
+it took the players themselves. From the supplied image set, the store product
+shots and a handful of spare photos were not brought in.
 
 **Video stills.** `a.thumb` is an orange-framed still with a play disc
-(`.play`); `.yt` lays them out in a row and `.yt--4` four across. The stills on
-Home and Videos all open the YouTube channel in a new tab, because the
-individual video addresses were not to hand. To make a still play its own
-video, change that link's `href` to the video's URL.
+(`.play`); `.yt` lays them out in a row. The three on Home open the YouTube
+channel in a new tab, because their individual video addresses were not to
+hand. To make a still play its own video, change that link's `href` to the
+video's URL.
+
+**Video players.** The Videos page holds eight YouTube players instead of
+stills: `.yt--4` sets them four across (two below 1000px, one below 620px so
+a player is never too small to use), and each sits in a `div.thumb.thumb--player`,
+the same orange frame around an `<iframe>` held at 16:9. In reading order:
+
+| Row, column | Video | YouTube ID |
+| --- | --- | --- |
+| 1, 1 | From Barking Beast to Sweet Angel | `GR21zyqc_as` |
+| 1, 2 | Barley's Journey | `jaMoKTOuviQ` |
+| 1, 3 | Happy Dogs and Happy Families | `sV4tWEiLunY` |
+| 1, 4 | Rottweiler Puppy Training | `V5BywZXAm9k` |
+| 2, 1 | Ady's Training Update | `s1zTj0bnwJA` |
+| 2, 2 | Barks With His Favorite Human | `9D3jg7UeXMw` |
+| 2, 3 | Loose Leash Walking | `gqrCXq1FZn4` |
+| 2, 4 | Focus With Distractions | `-G3rrVOKffE` |
+
+To swap one, change the ID at the end of its `src` (`youtube.com/embed/<ID>`)
+and its `title`, which is what a screen reader announces for the player. The
+frames are `loading="lazy"`, so a player below the fold is not fetched until
+the visitor scrolls near it. `referrerpolicy` is set on each because YouTube
+refuses to play an embed that arrives without a referrer. The commented-out
+CSP in `.htaccess` already lists `www.youtube.com` under `frame-src`.
 
 The photo helpers (under *Photography* in `styles.css`):
 
@@ -282,9 +307,9 @@ All colors, fonts and spacing live in the `:root` block at the top of
 1. **Photography and video.** The supplied cutouts, photos and stills are
    placed across the site (see *Page heads, photography and video stills*).
    Still to do:
-   - The video stills on Home and Videos link to the YouTube channel, not to
+   - The three video stills on Home link to the YouTube channel, not to
      individual videos. Point each `a.thumb` at its own video when the URLs are
-     to hand.
+     to hand. (The Videos page plays its eight in place.)
    - Several stills have the logo, a caption or the phone number baked into the
      picture. That suits a video still; where one is used as an ordinary photo
      (Private Lessons, Puppy Training) a clean frame would be better.
