@@ -766,6 +766,9 @@ main > .section.section--ready {
 .fin .btn:hover { --btn-bg: var(--ink-mid); filter: none; }
 .fin .btn--ghost { --btn-bg: transparent; --btn-fg: var(--ink); border-color: var(--ink); }
 .fin .btn--ghost:hover { background: var(--ink); color: #fff; }
+.fin .fin__small { font-size: 0.9375rem; font-weight: 600; }
+/* On the home page the panel sits under the closing call, on the navy */
+.section--ready .fin { margin-top: clamp(28px, 3vw, 44px); }
 
 /* --- Portrait / illustration frames ------------------------------------- */
 .frame {
@@ -1313,6 +1316,18 @@ main > .section.section--ready {
 .footer__subscribe h4 { margin-bottom: 0; font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -0.03em; }
 .footer__subscribe p { max-width: 460px; margin-bottom: 6px; text-wrap: balance; }
 .footer__subscribe .btn { font-size: 1.0625rem; }
+
+/* The one-line financing note that sits above the small print on every page */
+.footer__fin { max-width: 60ch; font-size: 1rem; text-wrap: balance; }
+.footer__fin a {
+  display: inline-block;
+  padding: 8px 0;
+  margin-block: -8px;
+  color: var(--ember-lift);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+.footer__fin a:hover { color: #fff; }
 
 .footer__bottom {
   width: 100%;
