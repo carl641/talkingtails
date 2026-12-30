@@ -42,7 +42,7 @@ resolve identically at any URL depth. Canonical tags match the clean URLs:
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Home — cutout hero, free-call booking form, live reviews, program carousel (Foundations, Board &amp; Train, Private Lessons, Group Classes), topic tiles and behavior list, approach, story, video stills, All Pet Card financing banner, service area, closing call |
+| `index.html` | Home — cutout hero, free-call booking form, live reviews, program carousel (Foundations, Board &amp; Train, Private Lessons, Group Classes), topic tiles and behavior list, approach, story, three embedded YouTube videos, All Pet Card financing banner, service area, closing call |
 | `about.html` | Who we are, training principles, All Pet Card financing, service area, owner bio, press |
 | `trainers.html` | Trainers &amp; staff roster with expandable bios, plus verified Google reviews |
 | `training.html` | Headed *How We Train*: the three programs in order (Foundations Program, Board &amp; Train, Private Lessons), behavior solutions, FAQ |
@@ -190,7 +190,6 @@ the one image on each page loaded with `fetchpriority="high"`.
 | `private-lessons-see-a-lesson-winston-video-thumbnail` | Private Lessons &ldquo;Who it&rsquo;s for&rdquo; |
 | `puppy-training-and-videos-rottweiler-progress-thumbnail` | Puppy Training curriculum |
 | `homepage-help-*` (four) | Home topic tiles |
-| `homepage-video-*` (three) | Video stills on Home |
 | `homepage-financing-all-pet-card-logo.svg` | Financing panel: About, and the banner above the home page's service area |
 | `site-header-logo` / `site-footer-logo-reverse` | Header and footer, every page |
 | `/assets/Hybrid-Training-Program.avif` | About intro |
@@ -202,31 +201,37 @@ Still in `assets/` but no longer on any page: `dogfield.jpg`,
 `Puppy-Lesson.webp`, `teddy.jpg`, `alyssa.png`, `tilteddog.jpg`, `why-us.webp`,
 the three `talkingtails_logo*.png` files and the full-size `puppy*.jpg`
 originals. They are left in place and can be deleted. So can the seven
-`videos-*-thumbnail` stills in `assets/img/`: the Videos page showed them until
-it took the players themselves. From the supplied image set, the store product
-shots and a handful of spare photos were not brought in.
+`videos-*-thumbnail` and three `homepage-video-*` stills in `assets/img/`: the
+Videos and Home pages showed them until they took the players themselves. From
+the supplied image set, the store product shots and a handful of spare photos
+were not brought in.
 
-**Video stills.** `a.thumb` is an orange-framed still with a play disc
-(`.play`); `.yt` lays them out in a row. The three on Home open the YouTube
-channel in a new tab, because their individual video addresses were not to
-hand. To make a still play its own video, change that link's `href` to the
-video's URL.
+**Video players.** Home and Videos show YouTube players, not stills. Each
+sits in a `div.thumb.thumb--player`: the orange frame around an `<iframe>` held
+at 16:9. `.yt` lays them out in a row that wraps (Home, three across);
+`.yt--4` sets them four across (Videos), two below 1000px and one below 620px
+so a player is never too small to use. In reading order:
 
-**Video players.** The Videos page holds eight YouTube players instead of
-stills: `.yt--4` sets them four across (two below 1000px, one below 620px so
-a player is never too small to use), and each sits in a `div.thumb.thumb--player`,
-the same orange frame around an `<iframe>` held at 16:9. In reading order:
+| Page | Position | Video | YouTube ID |
+| --- | --- | --- | --- |
+| Home | 1 | Quick, Focused, and Ready For Every Command! | `mQYkV28rrB0` |
+| Home | 2 | Walking vid TT (walking through a home improvement store) | `k_eYcJPbsRo` |
+| Home | 3 | Pack Walk: One Step, One Walk, and One Opportunity to Keep Making Progress! | `mI8TePVRmVc` |
+| Videos | Row 1, 1 | From Barking Beast to Sweet Angel | `GR21zyqc_as` |
+| Videos | Row 1, 2 | Barley's Journey | `jaMoKTOuviQ` |
+| Videos | Row 1, 3 | Happy Dogs and Happy Families | `sV4tWEiLunY` |
+| Videos | Row 1, 4 | Rottweiler Puppy Training | `V5BywZXAm9k` |
+| Videos | Row 2, 1 | Ady's Training Update | `s1zTj0bnwJA` |
+| Videos | Row 2, 2 | Barks With His Favorite Human | `9D3jg7UeXMw` |
+| Videos | Row 2, 3 | Loose Leash Walking | `gqrCXq1FZn4` |
+| Videos | Row 2, 4 | Focus With Distractions | `-G3rrVOKffE` |
 
-| Row, column | Video | YouTube ID |
-| --- | --- | --- |
-| 1, 1 | From Barking Beast to Sweet Angel | `GR21zyqc_as` |
-| 1, 2 | Barley's Journey | `jaMoKTOuviQ` |
-| 1, 3 | Happy Dogs and Happy Families | `sV4tWEiLunY` |
-| 1, 4 | Rottweiler Puppy Training | `V5BywZXAm9k` |
-| 2, 1 | Ady's Training Update | `s1zTj0bnwJA` |
-| 2, 2 | Barks With His Favorite Human | `9D3jg7UeXMw` |
-| 2, 3 | Loose Leash Walking | `gqrCXq1FZn4` |
-| 2, 4 | Focus With Distractions | `-G3rrVOKffE` |
+The picture and the title shown on a player before it plays are YouTube's own,
+so they change on the channel, not here.
+
+The older still (`a.thumb` with a `.play` disc: a framed image that links out)
+is no longer on any page. Its styles are kept in `styles.css` in case a still
+is wanted again.
 
 To swap one, change the ID at the end of its `src` (`youtube.com/embed/<ID>`)
 and its `title`, which is what a screen reader announces for the player. The
@@ -307,9 +312,6 @@ All colors, fonts and spacing live in the `:root` block at the top of
 1. **Photography and video.** The supplied cutouts, photos and stills are
    placed across the site (see *Page heads, photography and video stills*).
    Still to do:
-   - The three video stills on Home link to the YouTube channel, not to
-     individual videos. Point each `a.thumb` at its own video when the URLs are
-     to hand. (The Videos page plays its eight in place.)
    - Several stills have the logo, a caption or the phone number baked into the
      picture. That suits a video still; where one is used as an ordinary photo
      (Private Lessons, Puppy Training) a clean frame would be better.
